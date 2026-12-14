@@ -31,8 +31,18 @@ const cards=[
 {id:7,n:"Космический Хряк",e:"🐷",r:"Эпический",price:300,img:"07-astronaut.png"},
 {id:8,n:"Золотой Хряк",e:"🐷",r:"Легендарный",price:500,img:"08-golden.png"},
 {id:9,n:"Хряк в кепке",e:"🐷",r:"Редкий",price:180,img:"09-cap.png"}
+{id:10,n:"Хряк Гангстер",e:"🐷",r:"Редкий",price:180,img:"10-gangster.png"},
+{id:11,n:"Хряк Гопник",e:"🐷",r:"Обычный",price:60,img:"11-gopnik.png"},
+{id:12,n:"Хряк Геймер",e:"🐷",r:"Эпический",price:300,img:"12-gamer.png"},
+{id:13,n:"Хряк Повар",e:"🐷",r:"Необычный",price:100,img:"13-chef.png"},
+{id:14,n:"Хряк Отпускник",e:"🐷",r:"Редкий",price:180,img:"14-vacation.png"},
+{id:15,n:"Хряк Студент",e:"🐷",r:"Необычный",price:100,img:"15-student.png"},
+{id:16,n:"Тёмный Хряк",e:"🐷",r:"Эпический",price:300,img:"16-dark.png"},
+{id:17,n:"Зимний Хряк",e:"🐷",r:"Редкий",price:180,img:"17-winter.png"},
+{id:18,n:"Хряк Шпион",e:"🐷",r:"Редкий",price:180,img:"18-spy.png"},
+{id:19,n:"Хряк Директор",e:"🐷",r:"Легендарный",price:500,img:"19-director.png"},
 ];
-let owned=JSON.parse(localStorage.getItem('hc_owned')||'[1]');let coins=Number(localStorage.getItem('hc_coins')||'500');
+let owned=JSON.parse(localStorage.getItem('hc_owned')||'[1]');let coins=Number(localStorage.getItem('hc_coins')||'100');
 const name=tg?.initDataUnsafe?.user?.first_name||'Игрок';document.getElementById('userName').textContent=name;document.getElementById('profileName').textContent=name;document.getElementById('tgId').textContent=tg?.initDataUnsafe?.user?.id?'Telegram ID: '+tg.initDataUnsafe.user.id:'Открой через Telegram-бота';
 function save(){localStorage.setItem('hc_owned',JSON.stringify(owned));localStorage.setItem('hc_coins',coins)}
 function cardHTML(c,has){return `<article class="card"><div class="art">
