@@ -12,7 +12,7 @@
 <div class="wrap">
 <section class="hero"><div><h1>Собери всех хряков!</h1><p>Мемные карточки, редкие выпуски и обмены.</p></div><div class="pighero">🐽</div></section>
 <div class="stats"><div class="stat"><b id="ownedCount">1</b><small>карточек собрано</small></div><div class="stat"><b id="userName">Игрок</b><small>коллекционер</small></div></div>
-<nav class="tabs"><button class="active" data-page="collection">📚<br>Коллекция</button><button data-page="shop">🛒<br>Аль</button><button data-page="trades">🔄<br>Трейды</button><button data-page="profile">👤<br>Профиль</button></nav>
+<nav class="tabs"><button class="active" data-page="collection">📚<br>Коллекция</button><button data-page="shop"><br>Альбом</button><button data-page="trades">🔄<br>Трейды</button><button data-page="profile">👤<br>Профиль</button></nav>
 <section class="page active" id="collection"><div class="head"><h2>Моя коллекция</h2><span class="hint" id="collectionLabel"></span></div><div class="grid" id="collectionGrid"></div></section>
   <section class="page" id="shop">
   <div class="head">
@@ -90,8 +90,7 @@ function albumCardHTML(c,locked){
   if(locked){
     return <article class="card">
       <div class="art" style="filter:grayscale(1);opacity:.35">
-        <img src="${c.img}" alt=""
-        style="width:100%;height:100%;object-fit:contain">
+        <img src="${c.img}" alt="" style="width:100%;height:100%;object-fit:contain">
       </div>
       <span class="tag">🔒 Не открыт</span>
       <h3>${c.n}</h3>
@@ -99,13 +98,13 @@ function albumCardHTML(c,locked){
   }
   return <article class="card">
     <div class="art">
-      <img src="${c.img}" alt="${c.n}"
-      style="width:100%;height:100%;object-fit:contain">
+      <img src="${c.img}" alt="${c.n}" style="width:100%;height:100%;object-fit:contain">
     </div>
     <span class="tag">${c.r}</span>
     <h3>${c.n}</h3>
     <button class="action ghost" disabled>Получен ✓</button>
   </article>;
+}
 }function buy(id){let c=cards.find(x=>x.id===id);if(!c||owned.includes(id))return;if(coins<c.price)return toast('Не хватает монет');coins-=c.price;owned.push(id);save();render();toast('Ты получил: '+c.n)}
 function premiumInfo(){toast('Оплата Stars появится после подключения backend и Telegram invoice')}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}
